@@ -31,7 +31,52 @@ namespace TurboCrash.EditorTools
 
         static TurboCrashBuilder()
         {
+            EditorApplication.delayCall += EnsureNewInputSystemOnLoad;
             EditorApplication.delayCall += AutoSetupPrompt;
+        }
+
+        // ------------------------------------------------------------------ INPUT SYSTEM
+        // Active Input Handling: 0 = Input Manager (antiguo), 1 = Input System Package (nuevo), 2 = ambos.
+        const int NewInputSystemOnly = 1;
+
+        static SerializedObject PlayerSettingsObject()
+        {
+            var assets = AssetDatabase.LoadAllAssetsAtPath("ProjectSettings/ProjectSettings.asset");
+            return assets == null || assets.Length == 0 ? null : new SerializedObject(assets[0]);
+        }
+
+        /// <summary>Fuerza "Active Input Handling = Input System Package (New)". Devuelve true si ha cambiado algo.</summary>
+        static bool SetNewInputSystemOnly()
+        {
+            var so = PlayerSettingsObject();
+            var prop = so?.FindProperty("activeInputHandler");
+            if (prop == null || prop.intValue == NewInputSystemOnly) return false;
+            prop.intValue = NewInputSystemOnly;
+            so.ApplyModifiedPropertiesWithoutUndo();
+            AssetDatabase.SaveAssets();
+            return true;
+        }
+
+        static void AskRestartForInput()
+        {
+            if (Application.isBatchMode) return;
+            if (EditorUtility.DisplayDialog("TURBO CRASH: OVERDRIVE",
+                    "Se ha activado solo el NUEVO Input System (Project Settings > Player > Active Input Handling = Input System Package (New)).\n\nUnity necesita reiniciarse para aplicarlo.",
+                    "Reiniciar ahora", "Más tarde"))
+                EditorApplication.OpenProject(Directory.GetCurrentDirectory());
+        }
+
+        static void EnsureNewInputSystemOnLoad()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode) return;
+            if (SetNewInputSystemOnly()) AskRestartForInput();
+        }
+
+        [MenuItem("Turbo Crash/Usar solo el nuevo Input System", priority = 3)]
+        public static void UseNewInputSystemMenu()
+        {
+            if (SetNewInputSystemOnly()) AskRestartForInput();
+            else Debug.Log("[TurboCrash] El proyecto ya usa solo el nuevo Input System (Input System Package).");
         }
 
         static void AutoSetupPrompt()
@@ -139,6 +184,8 @@ namespace TurboCrash.EditorTools
 
         static void SetupPlayerSettings()
         {
+            if (SetNewInputSystemOnly())
+                Debug.LogWarning("[TurboCrash] Active Input Handling cambiado a 'Input System Package (New)'. Reinicia Unity al terminar.");
             PlayerSettings.companyName = "FAI";
             PlayerSettings.productName = "TURBO CRASH OVERDRIVE";
             PlayerSettings.defaultScreenWidth = 1280;

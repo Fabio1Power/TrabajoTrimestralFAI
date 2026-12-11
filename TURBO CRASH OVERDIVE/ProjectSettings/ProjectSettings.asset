@@ -9,4 +9,4 @@ PlayerSettings:
   defaultScreenWidth: 1280
   defaultScreenHeight: 720
   runInBackground: 1
-  activeInputHandler: 2
+  activeInputHandler: 1

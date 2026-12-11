@@ -1,23 +1,19 @@
 using UnityEngine;
-#if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
-#endif
 
 namespace TurboCrash
 {
     /// <summary>
     /// Lee el Input (Input System, con mapa "Gameplay" del asset TurboCrashControls.inputactions)
-    /// y expone el estado ya interpretado al resto de sistemas. Si el proyecto no tuviera activo
-    /// el nuevo Input System, usa el Input Manager clásico como respaldo.
+    /// y expone el estado ya interpretado al resto de sistemas. Usa SOLO el nuevo Input System
+    /// (Project Settings > Player > Active Input Handling = Input System Package (New)).
     /// </summary>
     [DefaultExecutionOrder(-90)]
     public class PlayerInputReader : MonoBehaviour
     {
-#if ENABLE_INPUT_SYSTEM
         [Tooltip("Assets/_Project/Input/TurboCrashControls.inputactions")]
         public InputActionAsset actions;
         InputAction _move, _fire, _boost, _brake, _dash, _pause, _restart, _confirm, _debug, _point, _pointDelta;
-#endif
         [Tooltip("Segundos sin mover el ratón tras los que se vuelve al control por teclado/mando.")]
         public float mouseIdleTimeout = 1.5f;
 
@@ -38,7 +34,6 @@ namespace TurboCrash
 
         void OnEnable()
         {
-#if ENABLE_INPUT_SYSTEM
             if (actions == null) actions = BuildDefaultActions();
             var map = actions.FindActionMap("Gameplay", true);
             _move = map.FindAction("Move", true);
@@ -53,19 +48,15 @@ namespace TurboCrash
             _point = map.FindAction("Point", true);
             _pointDelta = map.FindAction("PointDelta", true);
             map.Enable();
-#endif
         }
 
         void OnDisable()
         {
-#if ENABLE_INPUT_SYSTEM
             if (actions != null) actions.FindActionMap("Gameplay", true).Disable();
-#endif
         }
 
         void Update()
         {
-#if ENABLE_INPUT_SYSTEM
             Move = Vector2.ClampMagnitude(_move.ReadValue<Vector2>(), 1f);
             FireHeld = _fire.IsPressed();
             BoostHeld = _boost.IsPressed();
@@ -79,26 +70,11 @@ namespace TurboCrash
             Vector2 delta = _pointDelta.ReadValue<Vector2>();
             if (_move.activeControl != null) ActiveDevice = _move.activeControl.device is Gamepad ? "Mando" : "Teclado";
             if (delta.sqrMagnitude > 4f) { _lastMouseMove = Time.unscaledTime; ActiveDevice = "Ratón"; }
-#else
-            Move = Vector2.ClampMagnitude(new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical")), 1f);
-            FireHeld = Input.GetButton("Fire1") || Input.GetKey(KeyCode.J);
-            BoostHeld = Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.K);
-            BrakeHeld = Input.GetKey(KeyCode.LeftControl) || Input.GetKey(KeyCode.L);
-            DashPressed = Input.GetKeyDown(KeyCode.Space) || Input.GetMouseButtonDown(1);
-            PausePressed = Input.GetKeyDown(KeyCode.Escape) || Input.GetKeyDown(KeyCode.P);
-            RestartPressed = Input.GetKeyDown(KeyCode.R);
-            ConfirmPressed = Input.GetKeyDown(KeyCode.Return);
-            DebugTogglePressed = Input.GetKeyDown(KeyCode.F1);
-            Vector2 mp = Input.mousePosition;
-            if ((mp - PointerScreen).sqrMagnitude > 4f) { _lastMouseMove = Time.unscaledTime; ActiveDevice = "Ratón"; }
-            PointerScreen = mp;
-#endif
             bool usingStick = Move.sqrMagnitude > 0.01f;
             if (usingStick) _lastMouseMove = -100f;
             MouseSteering = !usingStick && Time.unscaledTime - _lastMouseMove < mouseIdleTimeout;
         }
 
-#if ENABLE_INPUT_SYSTEM
         /// <summary>Respaldo por código si no se asignó el .inputactions (mismos bindings).</summary>
         public static InputActionAsset BuildDefaultActions()
         {
@@ -131,6 +107,5 @@ namespace TurboCrash
             pdelta.AddBinding("<Mouse>/delta");
             return asset;
         }
-#endif
     }
 }
