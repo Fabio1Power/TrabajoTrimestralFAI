@@ -39,21 +39,36 @@ namespace TurboCrash.EditorTools
         // Active Input Handling: 0 = Input Manager (antiguo), 1 = Input System Package (nuevo), 2 = ambos.
         const int NewInputSystemOnly = 1;
 
-        static SerializedObject PlayerSettingsObject()
+        // Ayudante interno del propio paquete Input System: en Unity 6 lee/escribe el ajuste efectivo
+        // (incluido el Build Profile activo) y evita el bucle de reimportación de ProjectSettings.
+        static System.Reflection.PropertyInfo InputHelperProperty(string name)
         {
-            var assets = AssetDatabase.LoadAllAssetsAtPath("ProjectSettings/ProjectSettings.asset");
-            return assets == null || assets.Length == 0 ? null : new SerializedObject(assets[0]);
+            var t = System.Type.GetType("UnityEngine.InputSystem.Editor.EditorPlayerSettingHelpers, Unity.InputSystem");
+            return t?.GetProperty(name, System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic);
         }
 
         /// <summary>Fuerza "Active Input Handling = Input System Package (New)". Devuelve true si ha cambiado algo.</summary>
         static bool SetNewInputSystemOnly()
         {
-            var so = PlayerSettingsObject();
-            var prop = so?.FindProperty("activeInputHandler");
+            var newProp = InputHelperProperty("newSystemBackendsEnabled");
+            var oldProp = InputHelperProperty("oldSystemBackendsEnabled");
+            if (newProp != null && oldProp != null)
+            {
+                bool newOn = (bool)newProp.GetValue(null);
+                bool oldOn = (bool)oldProp.GetValue(null);
+                if (newOn && !oldOn) return false;
+                newProp.SetValue(null, true);
+                oldProp.SetValue(null, false);
+                return true;
+            }
+            // Respaldo (si el paquete cambiara su API interna): escribir el asset de PlayerSettings.
+            var assets = AssetDatabase.LoadAllAssetsAtPath("ProjectSettings/ProjectSettings.asset");
+            if (assets == null || assets.Length == 0) return false;
+            var so = new SerializedObject(assets[0]);
+            var prop = so.FindProperty("activeInputHandler");
             if (prop == null || prop.intValue == NewInputSystemOnly) return false;
             prop.intValue = NewInputSystemOnly;
             so.ApplyModifiedPropertiesWithoutUndo();
-            AssetDatabase.SaveAssets();
             return true;
         }
 
@@ -69,6 +84,9 @@ namespace TurboCrash.EditorTools
         static void EnsureNewInputSystemOnLoad()
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode) return;
+            // Solo una vez por sesión del editor (el constructor estático se ejecuta en cada recompilación).
+            if (SessionState.GetBool("TurboCrash_InputChecked", false)) return;
+            SessionState.SetBool("TurboCrash_InputChecked", true);
             if (SetNewInputSystemOnly()) AskRestartForInput();
         }
 
