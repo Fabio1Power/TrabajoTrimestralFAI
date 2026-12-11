@@ -190,6 +190,7 @@ namespace TurboCrash.EditorTools
             BuildLevelLayout(nivel.transform);
             BuildBackdrop(fondo.transform);
 
+            EnsureFolder(SceneDir);
             EditorSceneManager.SaveScene(scene, LevelScenePath);
         }
 
@@ -459,6 +460,7 @@ namespace TurboCrash.EditorTools
             var menu = ui.AddComponent<MenuController>();
             menu.mode = MenuController.Mode.Title;
             new GameObject("Sfx").AddComponent<Sfx>();
+            EnsureFolder(SceneDir);
             EditorSceneManager.SaveScene(scene, MenuScenePath);
         }
 
@@ -478,6 +480,7 @@ namespace TurboCrash.EditorTools
             coin.transform.position = new Vector3(0f, -3.2f, 0f);
             AddModel(coin.transform, "Moneda_Rainbow", 2f, Vector3.zero);
             coin.AddComponent<Spinner>().degreesPerSecond = new Vector3(0, 90, 0);
+            EnsureFolder(SceneDir);
             EditorSceneManager.SaveScene(scene, ResultsScenePath);
         }
 
