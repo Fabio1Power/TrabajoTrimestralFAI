@@ -6,6 +6,9 @@ Rail shooter 3D: la nave **Valkyria** avanza por un raíl y el jugador la mueve 
 1. Unity Hub → *Add project from disk* → esta carpeta (`TURBO CRASH OVERDIVE`). Versión recomendada: **Unity 6 (6000.0 LTS o superior)**, Built-in Render Pipeline.
 2. Al terminar la importación aparece el diálogo **"Generar"**. Si no aparece, usa el menú **Turbo Crash › 1. Generar proyecto completo**.
    Esto crea las capas, la matriz de colisiones, los materiales, `Player.controller` (FSM), los prefabs y las escenas `00_MenuPrincipal`, `01_Nivel_SectorRed` y `02_Resultados`.
+   **Input:** el proyecto usa **solo el nuevo Input System** (paquete `com.unity.inputsystem` 1.14,
+   *Project Settings › Player › Active Input Handling = Input System Package (New)*). Si estuviera en otro valor,
+   el generador lo corrige y ofrece **Reiniciar ahora** (también en *Turbo Crash › Usar solo el nuevo Input System*).
    Si Unity pregunta si quieres activar los *backends* del nuevo Input System, responde **Yes** (el editor se reinicia).
 3. Abre `Assets/_Project/Scenes/00_MenuPrincipal.unity` (o `01_Nivel_SectorRed`) y pulsa **Play**.
 4. **F1** en juego: panel de depuración de Game Feel. Los parámetros están en `Assets/_Project/Settings/PlayerTuning.asset` (menú *Turbo Crash › Seleccionar PlayerTuning*).
