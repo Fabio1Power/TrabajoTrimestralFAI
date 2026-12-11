@@ -1,0 +1,4 @@
+Carpeta de salida del ejecutable.
+Generar desde Unity: menu  Turbo Crash > 3. Compilar Build Windows (.exe)
+              o bien:      Turbo Crash > 3b. Compilar Build WebGL
+El ejecutable queda en Build/Windows/TurboCrashOverdrive.exe (o Build/WebGL/index.html).
