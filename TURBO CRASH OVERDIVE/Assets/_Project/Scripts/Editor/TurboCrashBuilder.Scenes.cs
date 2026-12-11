@@ -20,6 +20,14 @@ namespace TurboCrash.EditorTools
 
         static float Rand(float a, float b) => a + (float)_rng.NextDouble() * (b - a);
 
+        static void SaveSceneAt(Scene scene, string path)
+        {
+            EnsureFolder(SceneDir);
+            AssetDatabase.Refresh();
+            if (!EditorSceneManager.SaveScene(scene, path))
+                throw new System.IO.IOException("No se pudo guardar la escena " + path);
+        }
+
         static Scene NewScene()
         {
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
@@ -190,8 +198,7 @@ namespace TurboCrash.EditorTools
             BuildLevelLayout(nivel.transform);
             BuildBackdrop(fondo.transform);
 
-            EnsureFolder(SceneDir);
-            EditorSceneManager.SaveScene(scene, LevelScenePath);
+            SaveSceneAt(scene, LevelScenePath);
         }
 
         static void BuildCinemachineRig(Transform parent, PlayerShipController ship, Transform lookTarget)
@@ -460,8 +467,7 @@ namespace TurboCrash.EditorTools
             var menu = ui.AddComponent<MenuController>();
             menu.mode = MenuController.Mode.Title;
             new GameObject("Sfx").AddComponent<Sfx>();
-            EnsureFolder(SceneDir);
-            EditorSceneManager.SaveScene(scene, MenuScenePath);
+            SaveSceneAt(scene, MenuScenePath);
         }
 
         static void BuildResultsScene()
@@ -480,8 +486,7 @@ namespace TurboCrash.EditorTools
             coin.transform.position = new Vector3(0f, -3.2f, 0f);
             AddModel(coin.transform, "Moneda_Rainbow", 2f, Vector3.zero);
             coin.AddComponent<Spinner>().degreesPerSecond = new Vector3(0, 90, 0);
-            EnsureFolder(SceneDir);
-            EditorSceneManager.SaveScene(scene, ResultsScenePath);
+            SaveSceneAt(scene, ResultsScenePath);
         }
 
         static void AssignInput(PlayerInputReader reader)

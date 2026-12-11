@@ -121,6 +121,7 @@ namespace TurboCrash.EditorTools
             if (!Application.isBatchMode && !UnityEditor.SceneManagement.EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
             try
             {
+                EnsureFolder(SceneDir);
                 Progress("Capas y etiquetas", 0.02f); SetupLayers();
                 Progress("Matriz de colisiones", 0.05f); SetupCollisionMatrix();
                 Progress("Ajustes del reproductor", 0.07f); SetupPlayerSettings();
@@ -135,6 +136,14 @@ namespace TurboCrash.EditorTools
                 Progress("Build Settings", 0.97f); SetupBuildSettings();
                 AssetDatabase.SaveAssets();
                 AssetDatabase.Refresh();
+            }
+            catch (System.Exception e)
+            {
+                EditorUtility.ClearProgressBar();
+                Debug.LogException(e);
+                if (!Application.isBatchMode)
+                    EditorUtility.DisplayDialog("TURBO CRASH: OVERDRIVE", "La generación se ha detenido:\n\n" + e.Message + "\n\nRevisa la consola y vuelve a ejecutar Turbo Crash > 1.", "OK");
+                return;
             }
             finally
             {
