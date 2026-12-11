@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1045 &1
+EditorBuildSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Scenes:
+  - enabled: 1
+    path: Assets/_Project/Scenes/00_MenuPrincipal.unity
+    guid: 448adecaf275edd458b56fa4ede78935
+  - enabled: 1
+    path: Assets/_Project/Scenes/01_Nivel_SectorRed.unity
+    guid: d1c3179c318513f4382167ce01c820cc
+  - enabled: 1
+    path: Assets/_Project/Scenes/02_Resultados.unity
+    guid: e4b8af29e64d79e48ac1ba47e102ac25
+  m_configObjects: {}
+  m_UseUCBPForAssetBundles: 0
