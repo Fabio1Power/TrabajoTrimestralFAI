@@ -1,0 +1,129 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 55809ca774e04784dbaddeaebd3cce97, type: 3}
+  m_Name: PlayerTuning
+  m_EditorClassIdentifier: Assembly-CSharp::TurboCrash.PlayerTuning
+  boundsHalfWidth: 10
+  boundsHalfHeight: 5.5
+  edgeSoftZone: 1.5
+  maxStrafeSpeed: 15
+  maxVerticalSpeed: 11
+  acceleration: 85
+  deceleration: 55
+  turnaroundMultiplier: 1.8
+  inputResponse:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0.6
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.5
+      value: 0.38
+      inSlope: 1.1
+      outSlope: 1.1
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 1.6
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  stickDeadZone: 0.15
+  mouseFollowGain: 5.5
+  mouseDeadZone: 0.25
+  maxBankAngle: 38
+  maxPitchAngle: 16
+  maxYawAngle: 9
+  rotationSmoothTime: 0.12
+  cruiseSpeed: 38
+  boostSpeed: 66
+  brakeSpeed: 20
+  forwardAcceleration: 55
+  forwardDeceleration: 35
+  boostEnergyMax: 100
+  boostDrainPerSecond: 38
+  boostRegenPerSecond: 16
+  boostRegenDelay: 0.7
+  boostReactivateThreshold: 20
+  dashSpeed: 30
+  dashDuration: 0.32
+  dashCooldown: 0.45
+  dashSpeedCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.6
+      value: 0.85
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0.2
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  dashInputBuffer: 0.18
+  dodgeGraceWindow: 0.09
+  maxHealth: 5
+  postHitInvulnerability: 1.25
+  blinkFrequency: 14
+  hitStopOnDamage: 0.07
+  hitStopOnKill: 0.025
+  knockbackSpeed: 9
+  hitboxScale: 0.7
+  fireRate: 9
+  rapidFireMultiplier: 2.2
+  rapidFireDuration: 8
+  projectileSpeed: 150
+  projectileLifetime: 1.4
+  baseFov: 62
+  boostFov: 76
+  brakeFov: 56
+  fovLerpSpeed: 4
+  shakeOnHit: 0.9
+  shakeOnKill: 0.25
+  shakeOnDash: 0.12
